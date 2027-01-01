@@ -1,114 +1,416 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Duckt Cool AI</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#984740">
+<title>Duckt Cool AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="icon" type="image/png" href="favicon.png">
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@500;700&display=swap" rel="stylesheet">
-  <style>
-   body {
-  margin: 0;
-  padding: 20px;
-  font-family: 'Nunito', sans-serif;
-  color: white;
-  background: #222 url("duckt.png") no-repeat right 6% bottom 0 / auto 85vh fixed;
-  image-rendering: pixelated;
-}
-
-@media (max-width: 900px) {
-  body { background-position: center bottom; background-size: auto 60vh; }
-  .app { background: rgba(0, 0, 0, 0.55); }
-}
-    .app {
-      max-width: 600px;
-      margin: 0 auto;
-      background: rgba(0, 0, 0, 0.7);
-      padding: 20px;
-      border-radius: 8px;
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1d1a12;
+    --duck: #f6c928;
+    --beak: #ee8a1c;
+    --tape: #bcc1c8;
+    --paper: #eef1f3;
+  }
+  * { box-sizing: border-box; }
+  html { image-rendering: pixelated; }
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    overflow-x: hidden;
+    font: 500 19px/1.35 "Pixelify Sans", ui-monospace, Menlo, Consolas, monospace;
+    color: var(--ink);
+    background: #984740 url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAAAwCAIAAAAuKetIAAAEcUlEQVR42u1Zv0scURAeF9ErAremOBZyoIYLmBjkhLMJEhDTGJDUQmxTWATSJ4jkDwiksEpn4Jo0wYBNRAh2LnERTQQFDVzgOELcgxQXEUkxx9zcvB/79pIzCE4ht/vem/1m3ryZ7409n58/ge7I/MpHANhcetwl/ZOLbwGgt1ar0avhQnB0WAWA42/x0KDPZ6tv4mrND3IA4MfV2A9Mn+H6VTk6rA4XAtMjAJyE0UCpaNHgCXX4Q2DVvkH0ABD7wdpWhexUv7G9uaP99nI5FHDFIwDY0UsDOpaZiTzZGVely8cnx7SrFuZKiZqXy6GTAVrPJQqt4p6jnelYlsvhSRg5GumZIsQi5OOhQR+hU+x1JmL5wlwpMXI0IaTGnyoY6+Tjta0KHTs/TmEDOVh8Wry3hNDG+r40QOvFta0KR0axzh9xISYiOs12UR2MB32gVDwJIwJnCaGp6ZGWASbf+3F1ZiKPyBIdjOdBWGhyJOUlcvn45BjZQOC4p03S8+ZhCbojr/Z+AsDrR3e6pP/p+y8A0DM6eBMus3hwyaV3dfau49TZ1d0L4DbueJoGCK4S1TPFbKN5LhveUOZc5TYqY+k4/VMZIYV27qSC9I4bbVFEAzLJNNJVDHsWPwmj7c0d0uOuEPMvgYzqGY2PWxX3dx9B59OWy6G99FLu41mcF6mBUhEJElqo1q/ECkiW2A4xGios3FjfX5groc9MNBMTORopPqnlc1E944KeTyO1qbMQVZntzR1BM0XAoJEct8nTvHIlMzF294jqGY9CXAwk7qNAjzuTlkE4eh3/YkRwTtAKoaHMuRiwxDfHQVGUyouONIGQWPB46r6oUj44M2236bJCESXiij92YLOGC727l3ecuvi97wK4zdKN03QGXHGhy8OF0gpyp5X5B13tOzW5EF6F/pVqTqIEtxFNJEtPifpOatuqLYQww6RCz5OSVmz0xA84+bFkPz/IiQ6Nlr94c7d67UVbFbGEysJxw/VEERQOUW0o+UFuuBDYb7Oe1p3FbINg2UsE3z3ueFPRFQ0oHiTahtLRYTX2A9W2hB3gsFz6JWITygdntFz0Kb7WfokmjYlO84W4Fa5p1M5YtHEiNoE7hfoU6IiZiTx5hIa0wS0aHCYC7yV2nbQH1JEAk4OHC0HsBxg/FJNqEylVd6zNAO1JiP2Ak0E+08Ku1C3aWN9H/4kGptpEQtssjVrVwhRcKK0gd3o2er2rfacrLvTfudDL+66txRefQgBwn59WOtPfa+nDTE2PqJcml76NdmHrIPafYr9DKy76XUMIQfDSY7+P028Ter//lLo1LgoT77dtBpiA3s5d40M8FRazDV5ftLg5IDt0VQlCt9ccjwM1fZsP8SQd1TOWnI3LOaBU/8hyLJeeozM6aOaoy8lae1j+1RlQnVTMNrRR6NIUMYm629rT0okBakhE9Ywj83HxqyMyl9PSNED1Lm2C339Ko/ZU4OjXVMhc68CHvR/iVaXSJIkVgN3WSznaJUmr/4oL/W/5Axb/YN36qaGfAAAAAElFTkSuQmCC") 0 0 / 384px 288px;
+  }
+  .page {
+    min-height: 100dvh;
+    display: grid;
+    place-items: center;
+    padding: 40px 24px max(40px, env(safe-area-inset-bottom));
+  }
+  /* the note, taped to the wall */
+  .chat {
+    position: relative;
+    width: min(580px, 100%);
+    height: min(680px, calc(100dvh - 80px));
+    display: flex;
+    flex-direction: column;
+    background: var(--paper);
+    border: 3px solid var(--ink);
+    box-shadow: 8px 8px 0 rgba(0, 0, 0, .55);
+    padding: 20px 20px 16px;
+  }
+  .chat::before,
+  .chat::after {
+    content: "";
+    position: absolute;
+    top: -14px;
+    width: 100px;
+    height: 28px;
+    z-index: 2;
+    background: linear-gradient(#d4d8dd 0 4px, #a3a9b1 4px calc(100% - 4px), #868c95 calc(100% - 4px));
+    clip-path: polygon(0 0, 100% 0, calc(100% - 5px) 25%, 100% 50%, calc(100% - 5px) 75%, 100% 100%, 0 100%, 5px 75%, 0 50%, 5px 25%);
+  }
+  .chat::before { left: -50px; transform: rotate(-42deg); }
+  .chat::after { right: -50px; transform: rotate(42deg); }
+  h1 {
+    margin: 0;
+    font-size: 3.1rem;
+    line-height: 1;
+    font-weight: 700;
+    letter-spacing: .02em;
+    text-shadow: 3px 3px 0 var(--duck);
+  }
+  .tag {
+    margin: 10px 0 0;
+    max-width: 34ch;
+    font-size: .95rem;
+  }
+  #log {
+    flex: 1;
+    min-height: 0;
+    margin: 16px 0 10px;
+    padding: 2px 6px 2px 0;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    scroll-behavior: smooth;
+  }
+  .msg {
+    max-width: 86%;
+    padding: 8px 16px;
+    overflow-wrap: anywhere;
+  }
+  .duckmsg {
+    align-self: flex-start;
+    background: var(--tape);
+    padding-inline: 22px;
+    clip-path: polygon(0 0, 100% 0, calc(100% - 6px) 25%, 100% 50%, calc(100% - 6px) 75%, 100% 100%, 0 100%, 6px 75%, 0 50%, 6px 25%);
+  }
+  .you {
+    align-self: flex-end;
+    background: var(--duck);
+    clip-path: polygon(4px 0, calc(100% - 4px) 0, calc(100% - 4px) 4px, 100% 4px, 100% calc(100% - 4px), calc(100% - 4px) calc(100% - 4px), calc(100% - 4px) 100%, 4px 100%, 4px calc(100% - 4px), 0 calc(100% - 4px), 0 4px, 4px 4px);
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-self: flex-start;
+  }
+  .chips button {
+    font: inherit;
+    font-size: .9rem;
+    color: var(--ink);
+    background: transparent;
+    border: 2px solid var(--ink);
+    padding: 3px 10px;
+    cursor: pointer;
+  }
+  .chips button:hover { background: var(--duck); }
+  #status {
+    min-height: 1.35em;
+    margin: 0 0 8px;
+    font-size: .9rem;
+  }
+  #status.error { color: #a3290f; }
+  form {
+    display: flex;
+    gap: 10px;
+  }
+  input {
+    flex: 1;
+    min-width: 0;
+    font: inherit;
+    color: var(--ink);
+    background: #fff;
+    border: 3px solid var(--ink);
+    padding: 9px 12px;
+    border-radius: 0;
+  }
+  input::placeholder { color: #7b8088; }
+  .send {
+    font: 700 1.1rem "Pixelify Sans", ui-monospace, monospace;
+    color: var(--ink);
+    background: var(--duck);
+    border: 3px solid var(--ink);
+    border-radius: 0;
+    padding: 0 20px;
+    cursor: pointer;
+    box-shadow: 4px 4px 0 var(--ink);
+  }
+  .send:hover { background: #ffd84a; }
+  .send:active {
+    transform: translate(3px, 3px);
+    box-shadow: 1px 1px 0 var(--ink);
+  }
+  .send:disabled,
+  input:disabled {
+    opacity: .6;
+    cursor: wait;
+  }
+  :focus-visible {
+    outline: 3px solid var(--beak);
+    outline-offset: 2px;
+  }
+  /* the duck you can move */
+  #duck {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 20;
+    width: 150px;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    cursor: grab;
+  }
+  #duck img {
+    display: block;
+    width: 100%;
+    height: auto;
+    image-rendering: pixelated;
+    pointer-events: none;
+    filter: drop-shadow(4px 5px 0 rgba(0, 0, 0, .5));
+    transition: transform .08s, filter .08s;
+  }
+  #duck.dragging { cursor: grabbing; }
+  #duck.dragging img {
+    transform: translateY(-4px) rotate(-4deg);
+    filter: drop-shadow(8px 10px 0 rgba(0, 0, 0, .4));
+  }
+  #hint {
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    font-size: 13px;
+    line-height: 1;
+    padding: 3px 7px;
+    background: var(--ink);
+    color: #fff;
+  }
+  @media (max-width: 600px) {
+    body {
+      background-size: 256px 192px;
+      font-size: 18px;
     }
-    #log {
-      height: 300px;
-      overflow-y: auto;
-      border: 1px solid #555;
-      padding: 10px;
-      margin-bottom: 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
+    .page { padding: 30px 22px max(22px, env(safe-area-inset-bottom)); }
+    .chat {
+      height: calc(100dvh - 52px);
+      padding: 16px 14px 12px;
+      box-shadow: 6px 6px 0 rgba(0, 0, 0, .55);
     }
-    .duck { align-self: flex-start; background: #444; padding: 8px 12px; border-radius: 8px; }
-    .you { align-self: flex-end; background: #d4a017; color: black; padding: 8px 12px; border-radius: 8px; }
-    form { display: flex; gap: 8px; }
-    input { flex: 1; padding: 8px; }
-    button { padding: 8px 16px; cursor: pointer; }
-  </style>
+    .chat::before,
+    .chat::after {
+      width: 72px;
+      height: 22px;
+      top: -11px;
+    }
+    .chat::before { left: -36px; }
+    .chat::after { right: -36px; }
+    h1 { font-size: 2.5rem; }
+    .tag { max-width: 22ch; }
+    #duck { width: 96px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #log { scroll-behavior: auto; }
+    #duck img { transition: none; }
+  }
+</style>
 </head>
 <body>
-
-  <div class="app">
+<div class="page">
+  <main class="chat">
     <h1>Duckt</h1>
-    
-    <div id="log">
-      <div class="duck">Quack! I am Duckt. Ask me something Pls.</div>
+    <p class="tag">A tiny duck AI. Ask about letters, counting, colors and animals.</p>
+    <div id="log" aria-live="polite" aria-label="Conversation">
+      <div class="msg duckmsg">Quack! I am Duckt. Ask me something Pls.</div>
+      <div class="chips" id="chips">
+        <button type="button">What does dog start with?</button>
+        <button type="button">What does the cow say?</button>
+        <button type="button">3 plus 4</button>
+      </div>
     </div>
-
-    <p id="status"></p>
-
-    <form id="form">
-      <input id="q" type="text" placeholder="Type a question" required>
-      <button type="submit">Ask</button>
+    <p id="status" role="status"></p>
+    <form id="form" autocomplete="off">
+      <input id="q" type="text" maxlength="200" placeholder="Type a question" aria-label="Your question" required>
+      <button class="send" id="send" type="submit">Ask</button>
     </form>
-  </div>
+  </main>
+</div>
 
-  <script>
-    const log = document.getElementById("log");
-    const form = document.getElementById("form");
-    const input = document.getElementById("q");
-    const status = document.getElementById("status");
+<div id="duck" tabindex="0" role="button" aria-label="Duckt the duck. Drag to move it, or use the arrow keys. Double click to send it home.">
+  <img src="duckt-logo.png" alt="" draggable="false">
+  <span id="hint">move me</span>
+</div>
 
-    function add(text, who) {
-      const div = document.createElement("div");
-      div.className = who;
-      div.textContent = text;
-      log.appendChild(div);
-      log.scrollTop = log.scrollHeight;
-    }
+<script>
+/* ---------- chat ---------- */
+const log = document.getElementById("log");
+const form = document.getElementById("form");
+const input = document.getElementById("q");
+const send = document.getElementById("send");
+const status = document.getElementById("status");
+const chips = document.getElementById("chips");
 
-    form.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const question = input.value.trim();
-      if (!question) return;
+function add(text, who) {
+  const div = document.createElement("div");
+  div.className = "msg " + who;
+  div.textContent = text;
+  log.appendChild(div);
+  log.scrollTop = log.scrollHeight;
+  return div;
+}
 
-      add(question, "you");
-      input.value = "";
-      input.disabled = true;
-      status.textContent = "Thinking...";
+function setStatus(text, isError) {
+  status.textContent = text;
+  status.className = isError ? "error" : "";
+}
 
-      try {
-        const res = await fetch("/api/ask", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ question })
-        });
-        
-        const data = await res.json();
-        if (!res.ok) throw new Error(data.error || "Error");
-        
-        add(data.answer, "duck");
-        status.textContent = "";
-      } catch (err) {
-        status.textContent = err.message;
-      } finally {
-        input.disabled = false;
-        input.focus();
-      }
+async function ask(question) {
+  if (chips) chips.remove();
+  add(question, "you");
+  input.value = "";
+  input.disabled = send.disabled = true;
+  setStatus("");
+  const pending = add("...", "duckmsg");
+  const wake = setTimeout(
+    () => setStatus("Duckt is waking up. The first answer can take about a minute."), 4000);
+  try {
+    const res = await fetch("/api/ask", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ question }),
+      signal: AbortSignal.timeout(90000)
     });
+    let data = {};
+    try { data = await res.json(); } catch (_) {}
+    if (!res.ok) {
+      const e = new Error(data.error || "Duckt had a problem. Try again.");
+      e.fromServer = true;
+      throw e;
+    }
+    pending.textContent = data.answer;
+    setStatus("");
+  } catch (err) {
+    pending.remove();
+    setStatus(err.fromServer ? err.message : "Can't reach Duckt. Wait a moment, then try again.", true);
+  } finally {
+    clearTimeout(wake);
+    input.disabled = send.disabled = false;
+    input.focus();
+    log.scrollTop = log.scrollHeight;
+  }
+}
 
-    fetch("/api/health").catch(() => {});
-  </script>
+form.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const q = input.value.trim();
+  if (q) ask(q);
+});
 
+chips.addEventListener("click", (e) => {
+  if (e.target.tagName === "BUTTON") ask(e.target.textContent);
+});
+
+fetch("/api/health").catch(() => {}); // wake the server early
+
+/* ---------- the movable duck ---------- */
+const duck = document.getElementById("duck");
+const hint = document.getElementById("hint");
+const pic = duck.querySelector("img");
+const KEY = "duckt-position";
+let drag = null, saved = null;
+
+try { saved = JSON.parse(localStorage.getItem(KEY)); } catch (_) {}
+
+function place(x, y) {
+  x = Math.min(Math.max(0, x), innerWidth - duck.offsetWidth);
+  y = Math.min(Math.max(0, y), innerHeight - duck.offsetHeight);
+  duck.style.left = x + "px";
+  duck.style.top = y + "px";
+}
+
+function home() {
+  const small = innerWidth < 700;
+  place(small ? innerWidth - duck.offsetWidth - 6 : innerWidth - duck.offsetWidth - 28,
+        small ? 6 : innerHeight - duck.offsetHeight - 20);
+}
+
+function save() {
+  try {
+    localStorage.setItem(KEY, JSON.stringify({
+      x: duck.offsetLeft / innerWidth,
+      y: duck.offsetTop / innerHeight
+    }));
+  } catch (_) {}
+}
+
+function init() {
+  if (saved && typeof saved.x === "number") {
+    place(saved.x * innerWidth, saved.y * innerHeight);
+    hint.hidden = true;
+  } else {
+    home();
+  }
+}
+
+if (pic.complete) init();
+else pic.addEventListener("load", init);
+
+addEventListener("resize", () => place(duck.offsetLeft, duck.offsetTop));
+
+duck.addEventListener("pointerdown", (e) => {
+  if (e.pointerType === "mouse" && e.button !== 0) return;
+  duck.setPointerCapture(e.pointerId);
+  const r = duck.getBoundingClientRect();
+  drag = { dx: e.clientX - r.left, dy: e.clientY - r.top };
+  duck.classList.add("dragging");
+  hint.hidden = true;
+  e.preventDefault();
+});
+
+duck.addEventListener("pointermove", (e) => {
+  if (drag) place(e.clientX - drag.dx, e.clientY - drag.dy);
+});
+
+function drop() {
+  if (!drag) return;
+  drag = null;
+  duck.classList.remove("dragging");
+  save();
+}
+
+duck.addEventListener("pointerup", drop);
+duck.addEventListener("pointercancel", drop);
+
+duck.addEventListener("keydown", (e) => {
+  const step = e.shiftKey ? 48 : 16;
+  const move = {
+    ArrowLeft: [-step, 0],
+    ArrowRight: [step, 0],
+    ArrowUp: [0, -step],
+    ArrowDown: [0, step]
+  }[e.key];
+  if (!move) return;
+  e.preventDefault();
+  hint.hidden = true;
+  place(duck.offsetLeft + move[0], duck.offsetTop + move[1]);
+  save();
+});
+
+duck.addEventListener("dblclick", () => { // double click sends the duck home
+  try { localStorage.removeItem(KEY); } catch (_) {}
+  home();
+});
+</script>
 </body>
 </html>
