@@ -6,6 +6,7 @@
   <title>Duckt Cool AI</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="icon" type="image/png" href="favicon.png">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@500;700&display=swap" rel="stylesheet">
   <style>
    body {
@@ -13,7 +14,13 @@
   padding: 20px;
   font-family: 'Nunito', sans-serif;
   color: white;
-  background: #222 url("duckt.jpg") 50% 20% / cover no-repeat fixed;
+  background: #222 url("duckt.png") no-repeat right 6% bottom 0 / auto 85vh fixed;
+  image-rendering: pixelated;
+}
+
+@media (max-width: 900px) {
+  body { background-position: center bottom; background-size: auto 60vh; }
+  .app { background: rgba(0, 0, 0, 0.55); }
 }
     .app {
       max-width: 600px;
