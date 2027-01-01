@@ -221,7 +221,7 @@
       #duck img { transition: none; }
     }
 
-/* About content is visible in the initial document for readers and crawlers. */
+/* About content remains in the initial document, but can be tucked away. */
 .about-box {
   width: min(580px, 100%);
   background: var(--paper);
@@ -229,6 +229,24 @@
   box-shadow: 8px 8px 0 rgba(0, 0, 0, .55);
   padding: 14px 20px;
 }
+
+.about-box summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.about-box summary::-webkit-details-marker { display: none; }
+.about-box summary::after {
+  content: "+";
+  flex: 0 0 auto;
+  font-size: 1.5rem;
+  line-height: 1;
+}
+.about-box[open] summary::after { content: "-"; }
 
 .about-box h1 {
   margin: 0;
@@ -258,14 +276,14 @@
 </head>
 <body>
   <div class="page">
-    <section class="about-box" aria-labelledby="about-title">
-      <h1 id="about-title">About Duckt</h1>
-      <div class="about-content">
+    <details class="about-box">
+      <summary aria-controls="about-content"><h1 id="about-title">About Duckt</h1></summary>
+      <div class="about-content" id="about-content">
         <p>Duckt is a tiny AI chat companion shaped like a duck with duct tape. Ask Duckt simple questions about letters, counting, basic math, colors, and animals.</p>
         <h2>Simple answers to curious questions</h2>
         <p>Duckt is designed to explain things in plain language, including bigger ideas like the Sun. It is still learning, so its answers are best for quick, beginner-friendly questions.</p>
       </div>
-    </section>
+    </details>
 
     <main class="chat" aria-labelledby="chat-title">
       <div class="header-row">
