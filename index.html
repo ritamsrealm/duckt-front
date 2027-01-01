@@ -217,6 +217,65 @@
       #log { scroll-behavior: auto; }
       #duck img { transition: none; }
     }
+
+/* Make the page stack vertically so the About section sits cleanly below .chat */
+.page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+}
+
+/* Native collapsible About box matching the .chat note */
+.about-box {
+  width: min(580px, 100%);
+  background: var(--paper);
+  border: 3px solid var(--ink);
+  box-shadow: 8px 8px 0 rgba(0, 0, 0, .55);
+  padding: 14px 20px;
+}
+
+.about-box summary {
+  font-weight: 700;
+  font-size: 1.15rem;
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.about-box summary::-webkit-details-marker {
+  display: none;
+}
+
+.about-box summary::after {
+  content: "+";
+  font-size: 1.4rem;
+  line-height: 1;
+}
+
+.about-box[open] summary::after {
+  content: "−";
+}
+
+.about-content {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 2px dashed var(--ink);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.about-content h2 {
+  margin: 16px 0 6px;
+  font-size: 1.2rem;
+}
+
+.about-content p {
+  margin: 0 0 12px;
+}
+
   </style>
 </head>
 <body>
@@ -231,7 +290,7 @@
         <div class="msg duckmsg">Quack! I am Duckt. Ask me something Pls.</div>
         <div class="chips" id="chips">
           <button type="button">What does dog start with?</button>
-          <button type="button">What does the cow say?</button>
+          <button type="button">What is a Whale</button>
           <button type="button">3 plus 4</button>
         </div>
       </div>
@@ -241,6 +300,25 @@
         <button class="send" id="send" type="submit">Ask</button>
       </form>
     </main>
+
+  <div class="page">
+  <main class="chat">
+    <!-- Your existing Duckt chat code stays here -->
+  </main>
+
+  <details class="about-box">
+    <summary>About Duckt</summary>
+    <div class="about-content">
+      <h2>What is Duckt?</h2>
+      <p>
+        Duckt is a really tiny AI. Compared to its age, its very smart. It is a Duck With a Duct Tape on it. It knows about alphabets, numbers, math and
+        colors currently, tho its still learning, its made with pytorch. It can also explain complex topics simply like what is the Sun (its a hot sky light).
+      </p>
+    </div>
+  </details>
+</div>
+
+    
   </div>
 
   <div id="duck" tabindex="0" role="button" aria-label="Duckt the duck. Drag to move it, or use the arrow keys. Double click to send it home.">
