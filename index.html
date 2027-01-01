@@ -4,7 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#984740">
-  <title>Duckt Cool AI</title>
+  <meta name="description" content="Meet Duckt, a tiny AI duck that answers simple questions about letters, counting, basic math, colors, and animals.">
+  <title>Duckt — A Tiny AI Duck for Simple Questions</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="icon" type="image/png" href="favicon.png">
@@ -29,8 +30,10 @@
     }
     .page {
       min-height: 100dvh;
-      display: grid;
-      place-items: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 28px;
       padding: 40px 24px max(40px, env(safe-area-inset-bottom));
     }
     /* the note, taped to the wall */
@@ -58,7 +61,7 @@
     .chat::before { left: -50px; transform: rotate(-42deg); }
     .chat::after { right: -50px; transform: rotate(42deg); }
     .header-row { display: flex; justify-content: space-between; align-items: center; }
-    h1 {
+    .header-row h2 {
       margin: 0;
       font-size: 3.1rem;
       line-height: 1;
@@ -209,7 +212,7 @@
       .chat::before, .chat::after { width: 72px; height: 22px; top: -11px; }
       .chat::before { left: -36px; }
       .chat::after { right: -36px; }
-      h1 { font-size: 2.5rem; }
+      .header-row h2 { font-size: 2.5rem; }
       .tag { max-width: 22ch; }
       #duck { width: 96px; }
     }
@@ -218,15 +221,7 @@
       #duck img { transition: none; }
     }
 
-/* Make the page stack vertically so the About section sits cleanly below .chat */
-.page {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 28px;
-}
-
-/* Native collapsible About box matching the .chat note */
+/* About content is visible in the initial document for readers and crawlers. */
 .about-box {
   width: min(580px, 100%);
   background: var(--paper);
@@ -235,28 +230,16 @@
   padding: 14px 20px;
 }
 
-.about-box summary {
-  font-weight: 700;
-  font-size: 1.15rem;
-  cursor: pointer;
-  list-style: none;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+.about-box h1 {
+  margin: 0;
+  font-size: 1.8rem;
+  line-height: 1.15;
+  text-shadow: 2px 2px 0 var(--duck);
 }
 
-.about-box summary::-webkit-details-marker {
-  display: none;
-}
-
-.about-box summary::after {
-  content: "+";
-  font-size: 1.4rem;
-  line-height: 1;
-}
-
-.about-box[open] summary::after {
-  content: "−";
+.about-content h2 {
+  margin: 16px 0 6px;
+  font-size: 1.2rem;
 }
 
 .about-content {
@@ -267,11 +250,6 @@
   line-height: 1.5;
 }
 
-.about-content h2 {
-  margin: 16px 0 6px;
-  font-size: 1.2rem;
-}
-
 .about-content p {
   margin: 0 0 12px;
 }
@@ -280,9 +258,18 @@
 </head>
 <body>
   <div class="page">
-    <main class="chat">
+    <section class="about-box" aria-labelledby="about-title">
+      <h1 id="about-title">About Duckt</h1>
+      <div class="about-content">
+        <p>Duckt is a tiny AI chat companion shaped like a duck with duct tape. Ask Duckt simple questions about letters, counting, basic math, colors, and animals.</p>
+        <h2>Simple answers to curious questions</h2>
+        <p>Duckt is designed to explain things in plain language, including bigger ideas like the Sun. It is still learning, so its answers are best for quick, beginner-friendly questions.</p>
+      </div>
+    </section>
+
+    <main class="chat" aria-labelledby="chat-title">
       <div class="header-row">
-        <h1>Duckt</h1>
+        <h2 id="chat-title">Ask Duckt</h2>
         <button type="button" id="clear" class="clear-btn">Clear</button>
       </div>
       <p class="tag">A tiny duck AI. Ask about letters, counting, colors and animals.</p>
@@ -300,25 +287,6 @@
         <button class="send" id="send" type="submit">Ask</button>
       </form>
     </main>
-
-  <div class="page">
-  <main class="chat">
-    <!-- Your existing Duckt chat code stays here -->
-  </main>
-
-  <details class="about-box">
-    <summary>About Duckt</summary>
-    <div class="about-content">
-      <h2>What is Duckt?</h2>
-      <p>
-        Duckt is a really tiny AI. Compared to its age, its very smart. It is a Duck With a Duct Tape on it. It knows about alphabets, numbers, math and
-        colors currently, tho its still learning, its made with pytorch. It can also explain complex topics simply like what is the Sun (its a hot sky light).
-      </p>
-    </div>
-  </details>
-</div>
-
-    
   </div>
 
   <div id="duck" tabindex="0" role="button" aria-label="Duckt the duck. Drag to move it, or use the arrow keys. Double click to send it home.">
