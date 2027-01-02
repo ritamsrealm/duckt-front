@@ -323,45 +323,73 @@
       status.className = isError ? "error" : "";
     }
 
+    // plain-words explanation for each kind of failure
+    function explain(status, serverMessage) {
+      if (status === 429) return "That is a lot of questions. Wait a few seconds, then try again.";
+      if (status === 503) return "Duckt is busy right now. Try again in a moment.";
+      if (status === 502 || status === 504) return "Duckt is taking too long. Try a shorter question.";
+      return serverMessage || "Duckt had a problem. Try again.";
+    }
+    const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
     async function ask(question) {
       if (chips) chips.remove();
-      add(question, "you");
+      const asked = add(question, "you");
       input.value = "";
       input.disabled = send.disabled = true;
       setStatus("");
 
       const pending = add("...", "duckmsg", false);
-      const wake = setTimeout(
-        () => setStatus("Duckt is waking up. The first answer can take about a minute."), 4000);
+      const timers = [
+        setTimeout(() => setStatus("Duckt is thinking..."), 3000),
+        setTimeout(() => setStatus("Still thinking. This one is taking a while."), 12000),
+      ];
+      let failure = "";
 
       try {
-        const res = await fetch("/api/ask", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ question }),
-          signal: AbortSignal.timeout(90000)
-        });
-        let data = {};
-        try { data = await res.json(); } catch (_) {}
-        if (!res.ok) {
-          const e = new Error(data.error || "Duckt had a problem. Try again.");
-          e.fromServer = true;
-          throw e;
+        for (let attempt = 0; attempt < 2; attempt++) {
+          const res = await fetch("/api/ask", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ question }),
+            signal: AbortSignal.timeout(35000)
+          });
+          let data = {};
+          try { data = await res.json(); } catch (_) {}
+
+          if (res.status === 503 && attempt === 0) {          // busy: try once more
+            setStatus("Duckt is busy. Trying again...");
+            await sleep(2500);
+            continue;
+          }
+          if (!res.ok) { failure = explain(res.status, data.error); break; }
+
+          pending.textContent = data.answer;
+          addSource(pending, data.source);
+          history.push({ text: data.answer, who: "duckmsg", source: data.source || null });
+          saveHistory();
+          setStatus("");
+          break;
         }
-        pending.textContent = data.answer;
-        addSource(pending, data.source);
-        history.push({ text: data.answer, who: "duckmsg", source: data.source || null });
-        saveHistory();
-        setStatus("");
       } catch (err) {
-        pending.remove();
-        setStatus(err.fromServer ? err.message : "Can't reach Duckt. Wait a moment, then try again.", true);
+        failure = err.name === "TimeoutError"
+          ? "Duckt is taking too long. Try a shorter question."
+          : "Can't reach Duckt. Check your connection and try again.";
       } finally {
-        clearTimeout(wake);
+        timers.forEach(clearTimeout);
         input.disabled = send.disabled = false;
-        input.focus();
-        log.scrollTop = log.scrollHeight;
       }
+
+      if (failure) {                                          // put the question back so it can be sent again
+        pending.remove();
+        asked.remove();
+        history.pop();
+        saveHistory();
+        input.value = question;
+        setStatus(failure, true);
+      }
+      input.focus();
+      log.scrollTop = log.scrollHeight;
     }
 
     clearBtn.addEventListener("click", () => {
@@ -382,7 +410,6 @@
         if (e.target.tagName === "BUTTON") ask(e.target.textContent);
       });
     }
-    fetch("/api/health").catch(() => {});   // wake the server early
 
     /* ---------- the movable duck ---------- */
     const duck = document.getElementById("duck");
